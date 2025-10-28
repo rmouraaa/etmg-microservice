@@ -34,30 +34,10 @@
             <artifactId>spring-boot-starter-web</artifactId>
         </dependency>
 
-        <!-- Spring Boot JPA: para trabalhar com banco de dados -->
-        <dependency>
-            <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-data-jpa</artifactId>
-        </dependency>
-
         <!-- Eureka Client: para se registrar no service discovery -->
         <dependency>
             <groupId>org.springframework.cloud</groupId>
             <artifactId>spring-cloud-starter-netflix-eureka-client</artifactId>
-        </dependency>
-
-        <!-- PostgreSQL: driver do banco de dados (produção) -->
-        <dependency>
-            <groupId>org.postgresql</groupId>
-            <artifactId>postgresql</artifactId>
-            <scope>runtime</scope>
-        </dependency>
-
-        <!-- H2 Database: banco em memória (testes standalone) -->
-        <dependency>
-            <groupId>com.h2database</groupId>
-            <artifactId>h2</artifactId>
-            <scope>runtime</scope>
         </dependency>
 
         <!-- OSHI: biblioteca para detectar hardware (RAM, CPU, GPU) -->
@@ -67,7 +47,7 @@
             <version>6.4.10</version>
         </dependency>
 
-        <!-- Lombok: gera getters/setters automaticamente (opcional mas útil) -->
+        <!-- Lombok: gera getters/setters automaticamente -->
         <dependency>
             <groupId>org.projectlombok</groupId>
             <artifactId>lombok</artifactId>

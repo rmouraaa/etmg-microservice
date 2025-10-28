@@ -1,0 +1,73 @@
+# =================================================================
+# ETMG - Infraestrutura Base
+# =================================================================
+# Este docker-compose sobe apenas a infraestrutura necessária:
+# - PostgreSQL (banco de dados)
+#
+# Mais tarde adicionaremos:
+# - Eureka Server
+# - RabbitMQ
+# - Qdrant
+# =================================================================
+
+services:
+  # =================================================================
+  # PostgreSQL - Banco de Dados Relacional
+  # =================================================================
+  postgres:
+    image: postgres:18-alpine
+    container_name: etmg-postgres
+
+    # Porta exposta para o host
+    ports:
+      - "5432:5432"
+
+    # Variáveis de ambiente
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: postgres
+
+      # Configurações de performance
+      POSTGRES_SHARED_BUFFERS: 256MB
+      POSTGRES_MAX_CONNECTIONS: 200
+
+    # Volume para persistir dados
+    volumes:
+      # Dados do PostgreSQL (persiste entre reinicializações)
+      - postgres-data:/var/lib/postgresql/data
+
+      # Script de inicialização (cria os 7 bancos)
+      - ./docker/postgres/init-databases.sql:/docker-entrypoint-initdb.d/01-init-databases.sql
+
+    # Health check
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+    # Reinicia automaticamente se cair
+    restart: unless-stopped
+
+    # Rede
+    networks:
+      - etmg-network
+
+# =================================================================
+# VOLUMES
+# =================================================================
+# Volumes nomeados que persistem dados mesmo depois de parar containers
+volumes:
+  postgres-data:
+    driver: local
+    name: etmg-postgres-data
+
+# =================================================================
+# NETWORKS
+# =================================================================
+# Rede customizada para todos os serviços se comunicarem
+networks:
+  etmg-network:
+    driver: bridge
+    name: etmg-network
