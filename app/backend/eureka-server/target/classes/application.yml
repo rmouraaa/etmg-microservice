@@ -1,0 +1,64 @@
+# =================================================================
+# Eureka Server - Service Discovery
+# =================================================================
+# Configuração para modo standalone (um único Eureka Server)
+# Em produção, você teria múltiplos Eureka Servers replicados
+# =================================================================
+
+# Configuração do servidor HTTP
+server:
+  port: 8761
+
+# Configuração da aplicação Spring
+spring:
+  application:
+    name: eureka-server
+
+# Configurações do Eureka Server
+eureka:
+  # Configurações da instância (este servidor)
+  instance:
+    hostname: localhost
+    prefer-ip-address: false
+
+  # Configurações do cliente (como este servidor se comporta)
+  client:
+    # Não se registra em outro Eureka (modo standalone)
+    register-with-eureka: false
+
+    # Não busca registro de outros Eureka (modo standalone)
+    fetch-registry: false
+
+    # URL onde este servidor está disponível
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+
+  # Configurações do servidor
+  server:
+    # Desabilita self-preservation mode em desenvolvimento
+    # Self-preservation protege contra false positives de network partitions
+    # Em dev, desabilitar facilita ver serviços indo UP/DOWN imediatamente
+    enable-self-preservation: false
+
+    # Intervalo de varredura para remover serviços expirados (ms)
+    eviction-interval-timer-in-ms: 5000
+
+    # Threshold de renovações para entrar em self-preservation
+    # 0.85 = 85% das renovações esperadas
+    renewal-percent-threshold: 0.85
+
+    # Tempo máximo sem heartbeat antes de remover serviço (ms)
+    # Padrão: 90 segundos
+    # Aqui: 30 segundos (mais rápido em dev)
+    lease-expiration-duration-in-seconds: 30
+
+    # Resposta do cache (ms)
+    response-cache-update-interval-ms: 5000
+
+# Configuração de logs
+logging:
+  level:
+    com.netflix.eureka: INFO
+    com.netflix.discovery: INFO
+    org.springframework.cloud: INFO
+    org.springframework: INFO
