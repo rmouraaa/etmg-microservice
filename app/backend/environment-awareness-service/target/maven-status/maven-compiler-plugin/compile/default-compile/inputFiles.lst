@@ -1,0 +1,10 @@
+C:\dev\ESTG\microservices\etmg-extend\app\backend\environment-awareness-service\src\main\java\com\etmg\environment\config\AsyncConfig.java
+C:\dev\ESTG\microservices\etmg-extend\app\backend\environment-awareness-service\src\main\java\com\etmg\environment\service\HardwareDetector.java
+C:\dev\ESTG\microservices\etmg-extend\app\backend\environment-awareness-service\src\main\java\com\etmg\environment\model\EnvironmentInfo.java
+C:\dev\ESTG\microservices\etmg-extend\app\backend\environment-awareness-service\src\main\java\com\etmg\environment\EnvironmentAwarenessApplication.java
+C:\dev\ESTG\microservices\etmg-extend\app\backend\environment-awareness-service\src\main\java\com\etmg\environment\service\CloudDetector.java
+C:\dev\ESTG\microservices\etmg-extend\app\backend\environment-awareness-service\src\main\java\com\etmg\environment\model\DetectionStatus.java
+C:\dev\ESTG\microservices\etmg-extend\app\backend\environment-awareness-service\src\main\java\com\etmg\environment\model\ExecutionProfile.java
+C:\dev\ESTG\microservices\etmg-extend\app\backend\environment-awareness-service\src\main\java\com\etmg\environment\service\EnvironmentDetectionService.java
+C:\dev\ESTG\microservices\etmg-extend\app\backend\environment-awareness-service\src\main\java\com\etmg\environment\controller\EnvironmentController.java
+C:\dev\ESTG\microservices\etmg-extend\app\backend\environment-awareness-service\src\main\java\com\etmg\environment\dto\EnvironmentResponse.java

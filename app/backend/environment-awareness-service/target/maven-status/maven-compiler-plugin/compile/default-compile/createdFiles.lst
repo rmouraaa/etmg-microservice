@@ -1,0 +1,11 @@
+com\etmg\environment\service\CloudDetector.class
+com\etmg\environment\controller\EnvironmentController.class
+com\etmg\environment\service\HardwareDetector.class
+com\etmg\environment\config\AsyncConfig.class
+com\etmg\environment\dto\EnvironmentResponse.class
+com\etmg\environment\service\EnvironmentDetectionService.class
+com\etmg\environment\service\EnvironmentDetectionService$1.class
+com\etmg\environment\model\ExecutionProfile.class
+com\etmg\environment\model\EnvironmentInfo.class
+com\etmg\environment\EnvironmentAwarenessApplication.class
+com\etmg\environment\model\DetectionStatus.class
